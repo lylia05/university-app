@@ -1,5 +1,5 @@
 <?php
-require '../includes/functions.php';
+require 'functions.php';
 require_admin();
 
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
