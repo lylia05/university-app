@@ -30,7 +30,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 
 $pageTitle   = 'Add announcement';
 $submitLabel = 'Add';
-include '../includes/admin_header.php';
+include 'admin_header.php';
 ?>
 
 <main class="container py-4">
@@ -38,7 +38,7 @@ include '../includes/admin_header.php';
         <h1 class="h3 mb-0">Add announcement</h1>
         <a href="index.php" class="btn btn-outline-secondary">&larr; Back</a>
     </div>
-  <?php include '../includes/announcement_form.php'; ?>
+  <?php include 'announcement_form.php'; ?>
 </main>
 
-<?php include '../includes/footer.php'; ?>
+<?php include 'footer.php'; ?>
