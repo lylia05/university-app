@@ -1,5 +1,5 @@
 <?php
-require '../includes/functions.php';
+require 'functions.php';
 require_admin();
 
 $id = (int)($_GET['id'] ?? 0);
