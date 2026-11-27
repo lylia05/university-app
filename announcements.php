@@ -2,7 +2,7 @@
 require 'functions.php';
 $pageTitle = 'Announcements';
 $announcements = get_announcements();
-include 'includes/header.php';
+include 'header.php';
 ?>
 
 <main class="container py-5">
@@ -10,7 +10,7 @@ include 'includes/header.php';
   <div class="row g-4">
     <?php foreach ($announcements as $a): ?>
       <div class="col-md-6 col-lg-4">
-        <?php include 'includes/announcement_card.php'; ?>
+        <?php include 'announcement_card.php'; ?>
       </div>
     <?php endforeach; ?>
     <?php if (empty($announcements)): ?>
@@ -19,4 +19,4 @@ include 'includes/header.php';
   </div>
 </main>
 
-<?php include 'includes/footer.php'; ?>
+<?php include 'footer.php'; ?>
