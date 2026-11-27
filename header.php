@@ -16,7 +16,7 @@ $pageTitle = $pageTitle ?? 'Home';
 <nav class="navbar navbar-expand-md navbar-dark bg-dark">
   <div class="container">
     <a class="navbar-brand" href="<?= $base ?>index.php">
-      <img src="<?= $base ?>assets/img/logo.png" alt="" height="80">
+      <img src="logo.png" alt="" height="80">
     </a>
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#menu" aria-label="Menu">
       <span class="navbar-toggler-icon"></span>
