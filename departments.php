@@ -1,5 +1,5 @@
 <?php
-require 'includes/functions.php';
+require 'functions.php';
 $pageTitle = 'Departments';
 
 $departments = db()->query("SELECT * FROM department ORDER BY name")->fetchAll();
