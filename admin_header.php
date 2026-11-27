@@ -1,5 +1,5 @@
 <?php
-$base      = '../';
+$base      = '';
 $pageTitle = $pageTitle ?? 'Admin';
 ?>
 <!DOCTYPE html>
