@@ -1,5 +1,5 @@
 <?php
-require '../includes/functions.php';
+require 'functions.php';
 $_SESSION = [];
 session_destroy();
 header('Location: login.php');
