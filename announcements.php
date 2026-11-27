@@ -1,5 +1,5 @@
 <?php
-require 'includes/functions.php';
+require 'functions.php';
 $pageTitle = 'Announcements';
 $announcements = get_announcements();
 include 'includes/header.php';
