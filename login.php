@@ -1,5 +1,5 @@
 <?php
-require '../includes/functions.php';
+require functions.php';
 
 if (is_admin()) {
     header('Location: index.php');
