@@ -7,7 +7,7 @@ $announcements = get_announcements();
 $showActions   = true;               
 $flash         = take_flash();
 
-include '../includes/admin_header.php';
+include 'admin_header.php';
 ?>
 
 <main class="container py-4">
@@ -23,7 +23,7 @@ include '../includes/admin_header.php';
   <div class="row g-4">
     <?php foreach ($announcements as $a): ?>
       <div class="col-md-6 col-lg-4">
-        <?php include '../includes/announcement_card.php'; ?>
+        <?php include 'announcement_card.php'; ?>
       </div>
     <?php endforeach; ?>
     <?php if (empty($announcements)): ?>
@@ -32,4 +32,4 @@ include '../includes/admin_header.php';
   </div>
 </main>
 
-<?php include '../includes/footer.php'; ?>
+<?php include 'footer.php'; ?>
