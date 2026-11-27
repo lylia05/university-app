@@ -9,7 +9,7 @@ foreach (db()->query("SELECT id_department, name FROM specialty ORDER BY name") 
     $specialties[$s['id_department']][] = $s['name'];
 }
 
-include 'includes/header.php';
+include 'header.php';
 ?>
 
 <main class="container py-5">
@@ -40,4 +40,4 @@ include 'includes/header.php';
   </div>
 </main>
 
-<?php include 'includes/footer.php'; ?>
+<?php include 'footer.php'; ?>
