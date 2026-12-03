@@ -1,47 +1,40 @@
-.slider { overflow: hidden; }
-.slider-track {
-  display: flex;
-  width: max-content;
-  animation: scroll-left 30s linear infinite;
-}
-.slider-track:hover { animation-play-state: paused; }
-.slide { width: 320px; margin: 0 10px; flex-shrink: 0; }
-@keyframes scroll-left {
-  from { transform: translateX(0); }
-  to   { transform: translateX(-50%); }
-}
-
-.dept-img { height: 200px; object-fit: cover; }
-.btn-h{
-  color: black;
-  background: #40c4d2;
-  border-radius: 1px;
-}
-.btn-h:hover{
-  color: black;
-  background: #277f88;
-  border-radius: 1px;
-}
-/* Animation du carrousel */
+/* Animation du carrousel d'annonces */
 .slider {
   overflow: hidden;
   width: 100%;
 }
 .slider-track {
   display: flex;
-  gap: 20px;
   width: max-content;
-  animation: scroll 30s linear infinite;
-  padding: 20px;
+  animation: scroll-left 30s linear infinite;
 }
 .slider-track:hover {
   animation-play-state: paused;
 }
 .slide {
-  width: 350px;
+  width: 320px;
+  margin: 0 10px;
   flex-shrink: 0;
 }
-@keyframes scroll {
-  0% { transform: translateX(0); }
-  100% { transform: translateX(-50%); }
+@keyframes scroll-left {
+  from { transform: translateX(0); }
+  to   { transform: translateX(-50%); }
+}
+
+/* Image des départements */
+.dept-img {
+  height: 200px;
+  object-fit: cover;
+}
+
+/* Bouton personnalisé */
+.btn-h {
+  color: black;
+  background: #40c4d2;
+  border-radius: 1px;
+}
+.btn-h:hover {
+  color: black;
+  background: #277f88;
+  border-radius: 1px;
 }
