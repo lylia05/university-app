@@ -20,7 +20,9 @@ $pageTitle = $pageTitle ?? 'Admin';
       <img src="logo.png" alt="" height="80">
     </a>
     <div class="d-flex align-items-center gap-3">
-      <a href="logout.php" class="btn btn-outline-light btn-sm">View website</a>
+      <!-- C'EST ICI LA MODIFICATION : on pointe vers departments.php -->
+      <a href="departments.php" class="btn btn-outline-light btn-sm">View website</a>
+      
       <a href="logout.php" class="text-white fs-4" title="Logout"
          onclick="return confirm('Are you sure you want to log out?');">
         <i class="bi bi-box-arrow-right"></i>
