@@ -1,4 +1,8 @@
 <?php
+// Activer les erreurs pour le debug
+ini_set('display_errors', 1);
+error_reporting(E_ALL);
+
 require 'functions.php';
 
 if (is_admin()) {
@@ -12,17 +16,23 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     $email    = trim($_POST['email'] ?? '');
     $password = $_POST['password'] ?? '';
 
-    $st = db()->prepare("SELECT id_admin, password_hash FROM admin WHERE email = :email");
-    $st->execute([':email' => $email]);
-    $admin = $st->fetch();
+    try {
+        $st = db()->prepare("SELECT id_admin FROM admin WHERE email = :email");
+        $st->execute([':email' => $email]);
+        $admin = $st->fetch();
 
-    if ($admin && $password === 'admin123') {
-        session_regenerate_id(true);
-        $_SESSION['admin_id'] = $admin['id_admin'];
-        header('Location: index.php');
-        exit;
+        // Si l'admin existe et que le mot de passe est admin123
+        if ($admin && $password === 'admin123') {
+            session_regenerate_id(true);
+            $_SESSION['admin_id'] = $admin['id_admin'];
+            header('Location: index.php');
+            exit;
+        }
+        $error = 'Email ou mot de passe incorrect.';
+    } catch (Exception $e) {
+        // Si la table n'existe pas, on affiche l'erreur au lieu d'une page blanche
+        $error = 'Erreur BDD : ' . $e->getMessage();
     }
-    $error = 'Invalid email or password.';
 }
 ?>
 <!DOCTYPE html>
@@ -51,7 +61,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
       <?= csrf_field() ?>
       <div class="mb-3">
         <label for="email" class="form-label">Email</label>
-        <input type="email" id="email" name="email" class="form-control" required>
+        <input type="email" id="email" name="email" class="form-control" required value="admin@univ.dz">
       </div>
       <div class="mb-3">
         <label for="password" class="form-label">Password</label>
