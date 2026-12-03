@@ -19,22 +19,22 @@ function csrf_field() {
     return '<input type="hidden" name="csrf_token" value="' . $_SESSION['csrf_token'] . '">';
 }
 
-// --- LES FONCTIONS QUI MANQUAIENT ---
+// --- CORRECTION ICI : nom de table "announcement" au singulier ---
 function get_announcements($limit = 10) {
-    // On utilise COALESCE pour éviter les erreurs si created_at n'existe pas
-    $stmt = db()->prepare("SELECT * FROM announcements ORDER BY created_at DESC LIMIT :limit");
+    $stmt = db()->prepare("SELECT * FROM announcement LIMIT :limit");
     $stmt->bindValue(':limit', $limit, PDO::PARAM_INT);
     $stmt->execute();
     return $stmt->fetchAll(PDO::FETCH_ASSOC);
 }
 
+// --- CORRECTION ICI : nom de table "department" au singulier ---
 function get_departments() {
-    $stmt = db()->query("SELECT * FROM departments");
+    $stmt = db()->query("SELECT * FROM department");
     return $stmt->fetchAll(PDO::FETCH_ASSOC);
 }
 
 function get_announcement_by_id($id) {
-    $stmt = db()->prepare("SELECT * FROM announcements WHERE id = :id");
+    $stmt = db()->prepare("SELECT * FROM announcement WHERE id = :id");
     $stmt->execute(['id' => $id]);
     return $stmt->fetch(PDO::FETCH_ASSOC);
 }
