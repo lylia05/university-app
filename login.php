@@ -13,11 +13,12 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     $password = $_POST['password'] ?? '';
 
     try {
-        $st = db()->prepare("SELECT id_admin FROM admin WHERE email = :email");
+        $st = db()->prepare("SELECT id_admin, password_hash FROM admin WHERE email = :email");
         $st->execute([':email' => $email]);
         $admin = $st->fetch();
 
-        if ($admin && $password === 'admin123') {
+        // On utilise password_verify() pour comparer avec le hash de ta base
+        if ($admin && password_verify($password, $admin['password_hash'])) {
             session_regenerate_id(true);
             $_SESSION['admin_id'] = $admin['id_admin'];
             header('Location: index.php');
@@ -25,7 +26,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         }
         $error = 'Email ou mot de passe incorrect.';
     } catch (Exception $e) {
-        $error = 'Erreur BDD (Table manquante ?)';
+        $error = 'Erreur BDD : ' . $e->getMessage();
     }
 }
 ?>
