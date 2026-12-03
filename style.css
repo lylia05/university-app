@@ -22,3 +22,26 @@
   background: #277f88;
   border-radius: 1px;
 }
+/* Animation du carrousel */
+.slider {
+  overflow: hidden;
+  width: 100%;
+}
+.slider-track {
+  display: flex;
+  gap: 20px;
+  width: max-content;
+  animation: scroll 30s linear infinite;
+  padding: 20px;
+}
+.slider-track:hover {
+  animation-play-state: paused;
+}
+.slide {
+  width: 350px;
+  flex-shrink: 0;
+}
+@keyframes scroll {
+  0% { transform: translateX(0); }
+  100% { transform: translateX(-50%); }
+}
