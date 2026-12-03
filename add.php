@@ -2,43 +2,33 @@
 require 'functions.php';
 require_admin();
 
-[$categories, $departments] = form_lists();
-$values = ['title' => '', 'description' => '', 'id_category' => 0, 'id_department' => 0];
-$errors = [];
-
-if ($_SERVER['REQUEST_METHOD'] === 'POST') {
-    csrf_check();
-    [$values, $errors] = validate_announcement($_POST);
-
-    if (!$errors) {
-        $st = db()->prepare(
-            "INSERT INTO announcement (title, description, id_category, id_department, id_admin)
-             VALUES (:t, :d, :c, :dep, :a)"
-        );
-        $st->execute([
-            ':t'   => $values['title'],
-            ':d'   => $values['description'],
-            ':c'   => $values['id_category'],
-            ':dep' => $values['id_department'] ?: null,   
-            ':a'   => $_SESSION['admin_id'],
-        ]);
-        flash('Announcement added.');
-        header('Location: index.php');
-        exit;
-    }
-}
-
-$pageTitle   = 'Add announcement';
-$submitLabel = 'Add';
+$pageTitle     = 'Dashboard';
+$announcements = get_announcements();
+$flash         = take_flash();
+$showActions   = true;
 include 'admin_header.php';
 ?>
 
 <main class="container py-4">
-    <div class="d-flex justify-content-between align-items-center mb-4">
-        <h1 class="h3 mb-0">Add announcement</h1>
-        <a href="index.php" class="btn btn-outline-secondary">&larr; Back</a>
-    </div>
-  <?php include 'announcement_form.php'; ?>
+  <div class="d-flex justify-content-between align-items-center mb-4">
+    <h1 class="h3 mb-0">Announcements</h1>
+    <a href="add.php" class="btn btn-primary">+ Add announcement</a>
+  </div>
+
+  <?php if ($flash): ?>
+    <div class="alert alert-<?= e($flash['type']) ?>"><?= e($flash['msg']) ?></div>
+  <?php endif; ?>
+
+  <div class="row g-4">
+    <?php foreach ($announcements as $a): ?>
+      <div class="col-md-6 col-lg-4">
+        <?php include 'announcement_card.php'; ?>
+      </div>
+    <?php endforeach; ?>
+    <?php if (empty($announcements)): ?>
+      <p class="text-muted">No announcements yet.</p>
+    <?php endif; ?>
+  </div>
 </main>
 
 <?php include 'footer.php'; ?>
