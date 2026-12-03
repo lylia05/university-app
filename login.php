@@ -1,8 +1,9 @@
 <?php
 require 'functions.php';
 
+// Si déjà connecté, on va direct sur le dashboard admin
 if (is_admin()) {
-    header('Location: index.php');
+    header('Location: announcements.php'); // <--- MODIFIÉ ICI
     exit;
 }
 
@@ -17,11 +18,10 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         $st->execute([':email' => $email]);
         $admin = $st->fetch();
 
-        // On utilise password_verify() pour comparer avec le hash de ta base
         if ($admin && password_verify($password, $admin['password_hash'])) {
             session_regenerate_id(true);
             $_SESSION['admin_id'] = $admin['id_admin'];
-            header('Location: index.php');
+            header('Location: announcements.php'); // <--- MODIFIÉ ICI
             exit;
         }
         $error = 'Email ou mot de passe incorrect.';
@@ -30,6 +30,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     }
 }
 ?>
+<!-- Le reste du HTML ne change pas -->
 <!DOCTYPE html>
 <html lang="en">
 <head>
