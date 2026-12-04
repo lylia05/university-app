@@ -31,4 +31,4 @@ include 'admin_header.php';
     <?php endforeach; ?>
   </div>
 </main>
-<?php include 'footer.php'; ?>
+<?php include __DIR__ . '/../footer.php'; ?>
