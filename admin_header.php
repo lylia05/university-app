@@ -12,13 +12,14 @@ $pageTitle = $pageTitle ?? 'Admin Dashboard';
   <link rel="stylesheet" href="<?= $base ?>style.css">
 </head>
 <body class="bg-light d-flex flex-column min-vh-100">
+
 <nav class="navbar navbar-expand-md navbar-dark bg-dark mb-4">
   <div class="container">
     <a class="navbar-brand" href="<?= $base ?>admin.php">
       <img src="<?= $base ?>logo.png" alt="" height="60">
     </a>
     <div class="d-flex ms-auto align-items-center">
-      <a href="<?= $base ?>index.php" class="btn btn-outline-light btn-sm me-3">View website</a>
+      <a href="<?= $base ?>home.php" class="btn btn-outline-light btn-sm me-3">View website</a>
       <a href="<?= $base ?>logout.php" class="btn btn-danger btn-sm">Logout</a>
     </div>
   </div>
