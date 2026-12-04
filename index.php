@@ -1,37 +1,31 @@
 <?php
 require 'functions.php';
-$pageTitle = 'Admin Dashboard';
-$announcements = get_announcements();
-include 'admin_header.php';
+$pageTitle = 'Home';
+$latest = get_announcements(6);
+include 'header.php';
 ?>
-
-<main class="container pb-5">
-  <div class="d-flex justify-content-between align-items-center mb-4">
-    <h1>Announcements</h1>
-    <a href="add.php" class="btn btn-primary">+ Add announcement</a>
+<section class="bg-dark text-white text-center py-5">
+  <div class="container py-4">
+    <h1 class="display-5">Welcome to M’Hamed Bougara University of Boumerdès</h1>
+    <p class="lead"> A distinguished institution dedicated to higher education and scientific research. With a rich academic heritage, the university offers diverse programs across multiple fields of study. It fosters innovation, knowledge, and excellence through education and research. Discover a campus committed to shaping future generations and contributing to society.</p>
+    <a href="departments.php" class="btn btn-h btn-lg">Our departments</a>
   </div>
-
-  <div class="row g-4">
-    <?php foreach ($announcements as $a): ?>
-      <div class="col-md-6 col-lg-4">
-        <div class="card h-100 shadow-sm">
-          <div class="card-body">
-            <div class="d-flex justify-content-between mb-2">
-              <span class="badge bg-primary"><?= e($a['category_name'] ?? 'General') ?></span>
-              <small class="text-muted"><?= date('d/m/Y', strtotime($a['published_at'])) ?></small>
-            </div>
-            <h5 class="card-title"><?= e($a['title']) ?></h5>
-            <p class="card-text"><?= e($a['description']) ?></p>
-            <p class="text-muted small">Department: <?= e($a['department_name'] ?? 'None') ?></p>
-          </div>
-          <div class="card-footer bg-white border-top-0 d-flex gap-2">
-            <a href="edit.php?id=<?= $a['id_announcement'] ?>" class="btn btn-sm btn-outline-primary w-50">Edit</a>
-            <a href="delete.php?id=<?= $a['id_announcement'] ?>" class="btn btn-sm btn-outline-danger w-50" onclick="return confirm('Are you sure?');">Delete</a>
-          </div>
-        </div>
+</section>
+<section class="py-5">
+  <div class="container"><h2 class="mb-4">Latest announcements</h2></div>
+  <?php if (empty($latest)): ?>
+    <div class="container"><p class="text-muted">No announcements yet.</p></div>
+  <?php else: ?>
+    <div class="slider">
+      <div class="slider-track">
+        <?php for ($i = 0; $i < 2; $i++): ?>
+          <?php foreach ($latest as $a): ?>
+            <div class="slide"><?php include 'announcement_card.php'; ?></div>
+          <?php endforeach; ?>
+        <?php endfor; ?>
       </div>
-    <?php endforeach; ?>
-  </div>
-</main>
-
+    </div>
+  <?php endif; ?>
+  <div class="container mt-4"><a href="announcements.php" class="btn btn-outline-primary">All announcements</a></div>
+</section>
 <?php include 'footer.php'; ?>
