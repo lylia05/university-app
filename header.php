@@ -15,7 +15,7 @@ $pageTitle = $pageTitle ?? 'Home';
 
 <nav class="navbar navbar-expand-md navbar-dark bg-dark">
   <div class="container">
-    <a class="navbar-brand" href="<?= $base ?>index.php">
+    <a class="navbar-brand" href="<?= $base ?>home.php">
       <img src="<?= $base ?>logo.png" alt="" height="80">
     </a>
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#menu" aria-label="Menu">
@@ -23,10 +23,10 @@ $pageTitle = $pageTitle ?? 'Home';
     </button>
     <div class="collapse navbar-collapse" id="menu">
       <ul class="navbar-nav ms-auto">
-        <li class="nav-item"><a class="nav-link" href="<?= $base ?>index.php">Home</a></li>
+        <li class="nav-item"><a class="nav-link" href="<?= $base ?>home.php">Home</a></li>
         <li class="nav-item"><a class="nav-link" href="<?= $base ?>departments.php">Departments</a></li>
         <li class="nav-item"><a class="nav-link" href="<?= $base ?>announcements.php">Announcements</a></li>
-        <li class="nav-item"><a class="nav-link text-warning" href="<?= $base ?>login.php">Admin</a></li>
+        <!-- Le bouton Admin a été supprimé ici -->
       </ul>
     </div>
   </div>
