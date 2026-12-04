@@ -1,65 +1,82 @@
 <?php
 require 'functions.php';
-require_admin();
+$pageTitle = 'Edit announcement';
 
-$id = (int)($_GET['id'] ?? 0);
+$id = $_GET['id'] ?? null;
+if (!$id) { header('Location: index.php'); exit; }
 
-$st = db()->prepare(
-    "SELECT title, description, id_category, id_department
-     FROM announcement WHERE id_announcement = :id"
-);
+$categories = db()->query("SELECT * FROM category ORDER BY name")->fetchAll();
+$departments = db()->query("SELECT * FROM department ORDER BY name")->fetchAll();
+
+$st = db()->prepare("SELECT * FROM announcement WHERE id_announcement = :id");
 $st->execute([':id' => $id]);
-$row = $st->fetch();
+$a = $st->fetch();
 
-if (!$row) {
-    flash('Announcement not found.', 'danger');
-    header('Location: index.php');
-    exit;
-}
-
-[$categories, $departments] = form_lists();
-$values = [
-    'title'         => $row['title'],
-    'description'   => $row['description'],
-    'id_category'   => (int)$row['id_category'],
-    'id_department' => (int)$row['id_department'],   
-];
-$errors = [];
+if (!$a) { header('Location: index.php'); exit; }
 
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     csrf_check();
-    [$values, $errors] = validate_announcement($_POST);
+    $title = trim($_POST['title'] ?? '');
+    $desc = trim($_POST['description'] ?? '');
+    $id_cat = $_POST['id_category'] ?? null;
+    $id_dept = !empty($_POST['id_department']) ? $_POST['id_department'] : null;
 
-    if (!$errors) {
-        $st = db()->prepare(
-            "UPDATE announcement
-             SET title = :t, description = :d, id_category = :c, id_department = :dep
-             WHERE id_announcement = :id"
-        );
-        $st->execute([
-            ':t'   => $values['title'],
-            ':d'   => $values['description'],
-            ':c'   => $values['id_category'],
-            ':dep' => $values['id_department'] ?: null,
-            ':id'  => $id,
-        ]);
-        flash('Announcement updated.');
+    if ($title && $desc && $id_cat) {
+        $update = db()->prepare("UPDATE announcement SET title=:t, description=:d, id_category=:c, id_department=:dep WHERE id_announcement=:id");
+        $update->execute([':t' => $title, ':d' => $desc, ':c' => $id_cat, ':dep' => $id_dept, ':id' => $id]);
         header('Location: index.php');
         exit;
     }
 }
-
-$pageTitle   = 'Edit announcement';
-$submitLabel = 'Save changes';
 include 'admin_header.php';
 ?>
 
-<main class="container py-4">
-    <div class="d-flex justify-content-between align-items-center mb-4">
-        <h1 class="h3 mb-0">Edit announcement</h1>
-        <a href="index.php" class="btn btn-outline-secondary">&larr; Back</a>
+<main class="container pb-5">
+  <div class="d-flex justify-content-between align-items-center mb-4">
+    <h1>Edit announcement</h1>
+    <a href="index.php" class="btn btn-outline-secondary">← Back</a>
+  </div>
+
+  <form method="post" class="bg-white p-4 rounded shadow-sm border">
+    <?= csrf_field() ?>
+    
+    <div class="mb-3">
+      <label class="form-label">Title</label>
+      <input type="text" name="title" class="form-control" value="<?= e($a['title']) ?>" required>
     </div>
-  <?php include 'announcement_form.php'; ?>
+
+    <div class="row mb-3">
+      <div class="col-md-6">
+        <label class="form-label">Category</label>
+        <select name="id_category" class="form-select" required>
+          <?php foreach ($categories as $c): ?>
+            <option value="<?= $c['id_category'] ?>" <?= $c['id_category'] == $a['id_category'] ? 'selected' : '' ?>>
+              <?= e($c['name']) ?>
+            </option>
+          <?php endforeach; ?>
+        </select>
+      </div>
+      <div class="col-md-6">
+        <label class="form-label">Department</label>
+        <select name="id_department" class="form-select">
+          <option value="">General (no department)</option>
+          <?php foreach ($departments as $d): ?>
+            <option value="<?= $d['id_department'] ?>" <?= $d['id_department'] == $a['id_department'] ? 'selected' : '' ?>>
+              <?= e($d['name']) ?>
+            </option>
+          <?php endforeach; ?>
+        </select>
+      </div>
+    </div>
+
+    <div class="mb-4">
+      <label class="form-label">Description</label>
+      <textarea name="description" class="form-control" rows="5" required><?= e($a['description']) ?></textarea>
+    </div>
+
+    <button type="submit" class="btn btn-primary">Save changes</button>
+    <a href="index.php" class="btn btn-outline-secondary">Cancel</a>
+  </form>
 </main>
 
 <?php include 'footer.php'; ?>
