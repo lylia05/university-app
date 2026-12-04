@@ -21,6 +21,9 @@ include 'admin_header.php';
             </div>
             <h5 class="card-title"><?= e($a['title']) ?></h5>
             <p class="card-text"><?= e($a['description']) ?></p>
+            <p class="text-muted small mt-3">
+    Department: <?= e($a['department_name'] ?? '') ?>
+</p>
           </div>
           <div class="card-footer bg-white border-top-0 d-flex gap-2">
             <a href="edit.php?id=<?= $a['id_announcement'] ?>" class="btn btn-sm btn-outline-primary w-50">Edit</a>
