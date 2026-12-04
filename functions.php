@@ -19,12 +19,18 @@ function csrf_field() {
     return '<input type="hidden" name="csrf_token" value="' . $_SESSION['csrf_token'] . '">';
 }
 
-// --- CORRECTION ICI : nom de table "announcement" au singulier ---
-function get_announcements($limit = 10) {
-    $stmt = db()->prepare("SELECT * FROM announcement LIMIT :limit");
-    $stmt->bindValue(':limit', $limit, PDO::PARAM_INT);
-    $stmt->execute();
-    return $stmt->fetchAll(PDO::FETCH_ASSOC);
+function get_announcements($limit = null) {
+    $sql = "SELECT a.*, c.name AS category_name, d.name AS department_name 
+            FROM announcement a
+            LEFT JOIN category c ON a.id_category = c.id_category
+            LEFT JOIN department d ON a.id_department = d.id_department
+            ORDER BY a.published_at DESC";
+            
+    if ($limit) {
+        $sql .= " LIMIT " . (int)$limit;
+    }
+    
+    return db()->query($sql)->fetchAll();
 }
 
 // --- CORRECTION ICI : nom de table "department" au singulier ---
