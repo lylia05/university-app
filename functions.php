@@ -32,8 +32,6 @@ function get_announcements($limit = null) {
     
     return db()->query($sql)->fetchAll();
 }
-
-// --- CORRECTION ICI : nom de table "department" au singulier ---
 function get_departments() {
     $stmt = db()->query("SELECT * FROM department");
     return $stmt->fetchAll(PDO::FETCH_ASSOC);
