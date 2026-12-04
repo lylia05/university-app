@@ -12,10 +12,9 @@ $pageTitle = $pageTitle ?? 'Admin Dashboard';
   <link rel="stylesheet" href="<?= $base ?>style.css">
 </head>
 <body class="bg-light d-flex flex-column min-vh-100">
-
 <nav class="navbar navbar-expand-md navbar-dark bg-dark mb-4">
   <div class="container">
-    <a class="navbar-brand" href="<?= $base ?>announcements.php">
+    <a class="navbar-brand" href="<?= $base ?>admin.php">
       <img src="<?= $base ?>logo.png" alt="" height="60">
     </a>
     <div class="d-flex ms-auto align-items-center">
