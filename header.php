@@ -26,7 +26,6 @@ $pageTitle = $pageTitle ?? 'Home';
         <li class="nav-item"><a class="nav-link" href="<?= $base ?>home.php">Home</a></li>
         <li class="nav-item"><a class="nav-link" href="<?= $base ?>departments.php">Departments</a></li>
         <li class="nav-item"><a class="nav-link" href="<?= $base ?>announcements.php">Announcements</a></li>
-        <li class="nav-item"><a class="nav-link text-warning" href="admin/login.php">Admin</a></li>
       </ul>
     </div>
   </div>
